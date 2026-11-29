@@ -9,22 +9,10 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div id="login" class="login-wrap hidden">
-    <form id="loginForm" class="login-card">
-      <div class="brand-mark">PS</div>
-      <p class="eyebrow">CATATAN USAHA</p>
-      <h1>Rental PS</h1>
-      <p class="muted">Masuk dengan akun admin untuk membuka catatan bersama.</p>
-      <label>Email admin<input id="email" type="email" autocomplete="username" required placeholder="admin@email.com"></label>
-      <label>Kata sandi<input id="password" type="password" autocomplete="current-password" required placeholder="Kata sandi"></label>
-      <button class="btn primary wide" type="submit">Masuk</button>
-      <p id="loginMessage" class="message" role="status"></p>
-    </form>
-  </div>
-  <div id="app" class="app hidden">
+  <div id="app" class="app">
     <header class="topbar">
       <div class="brand"><div class="brand-mark">PS</div><div><strong>Catatan Rental PS</strong><small>Data sinkron antar-admin</small></div></div>
-      <div class="top-actions"><span id="syncState" class="sync-pill">Menghubungkan…</span><button id="logoutBtn" class="btn ghost">Keluar</button></div>
+      <div class="top-actions"><span id="syncState" class="sync-pill">Menghubungkan…</span></div>
     </header>
     <nav class="tabs" aria-label="Menu utama">
       <button class="tab active" data-page="home">Operasional</button><button class="tab" data-page="masters">Master data</button><button class="tab" data-page="reports">Rekap</button>
