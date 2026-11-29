@@ -10,6 +10,16 @@
   let db = null, rows = {units:[],snacks:[],sessions:[],sales:[],settings:{outage_active:false,outage_total_ms:0}}, selectedHours = 1, toastTimer;
   const today = dateKey(new Date());
 
+  let installPrompt = null;
+  window.addEventListener('beforeinstallprompt', event => {
+    event.preventDefault(); installPrompt = event; $('installApp').classList.remove('hidden');
+  });
+  $('installApp').onclick = async () => {
+    if (!installPrompt) return;
+    installPrompt.prompt(); await installPrompt.userChoice; installPrompt = null; $('installApp').classList.add('hidden');
+  };
+  window.addEventListener('appinstalled', () => { $('installApp').classList.add('hidden'); showToast('Rental PS dipasang di HP.'); });
+
   function showToast(message){const el=$('toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2500)}
   function setSync(ok,label){const el=$('syncState');el.textContent=label|| (ok?'Tersinkron':'Menghubungkan ulang');el.classList.toggle('offline',!ok)}
   async function refresh(){
