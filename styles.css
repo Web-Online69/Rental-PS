@@ -7,3 +7,17 @@
 .add-time-control{display:flex;gap:6px;align-items:center}.hour-select{min-height:34px;border:1px solid #d9e1eb;border-radius:8px;background:#fff;padding:6px 8px;color:#3453b0;font-size:12px;font-weight:700}.add-time-control .small-btn{min-height:34px}
 
 .resume-meta{margin-top:7px;padding:6px 10px;border-radius:8px;background:#e8f6ef;color:#087f5b;font-size:12px;font-weight:650}
+
+.invoice-line.invoice-info span{color:var(--muted);font-size:12px}
+.small-btn.manual-end{background:#fff1d9;color:#8b5200}
+.payment-dialog{width:min(calc(100vw - 28px),420px);padding:20px;border:1px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);box-shadow:0 20px 60px #10203933}
+.payment-dialog::backdrop{background:#10182788}
+.payment-dialog form{display:grid;gap:12px}
+.payment-dialog h2{margin:0;font-size:19px}
+.payment-dialog p{margin:0;color:var(--muted);font-size:13px}
+.payment-dialog label{font-size:13px;font-weight:700;color:#596a80}
+.rupiah-input{display:flex;align-items:center;gap:8px;min-height:48px;border:1px solid #d9e1eb;border-radius:10px;padding:0 12px}
+.rupiah-input span{font-weight:700;color:#52637a}
+.rupiah-input input{min-width:0;flex:1;border:0;outline:0;font:inherit;font-size:18px;color:var(--ink)}
+.payment-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:4px}
+.payment-actions .btn{min-height:44px}
