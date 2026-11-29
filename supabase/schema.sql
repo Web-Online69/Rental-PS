@@ -41,6 +41,7 @@ create table if not exists public.ps_sessions (
   hourly_rate integer not null check (hourly_rate >= 0),
   package_hours integer not null check (package_hours between 1 and 3),
   extra_hours integer not null default 0 check (extra_hours >= 0),
+  extra_minutes integer not null default 0 check (extra_minutes >= 0 and extra_minutes % 30 = 0),
   start_at timestamptz not null default now(),
   end_at timestamptz,
   outage_total_at_start bigint not null default 0 check (outage_total_at_start >= 0),
@@ -308,3 +309,18 @@ grant execute on function public.ps_add_session_hour(uuid) to anon;
 grant execute on function public.ps_finish_session(uuid) to anon;
 grant execute on function public.ps_set_power_outage(boolean) to anon;
 grant execute on function public.ps_record_sale(uuid,text,uuid,integer) to anon;
+alter table public.ps_sessions add column if not exists extra_minutes integer not null default 0 check (extra_minutes >= 0 and extra_minutes % 30 = 0);
+create or replace function public.ps_add_session_time(p_session_id uuid, p_minutes integer)
+returns public.ps_sessions language plpgsql security invoker set search_path=public as $$
+declare result public.ps_sessions;
+begin
+  if p_minutes < 30 or p_minutes > 300 or p_minutes % 30 <> 0 then
+    raise exception 'Tambahan main harus kelipatan 30 menit, maksimal 5 jam';
+  end if;
+  update public.ps_sessions set extra_minutes=extra_minutes+p_minutes
+    where id=p_session_id and end_at is null returning * into result;
+  if not found then raise exception 'Sesi aktif tidak ditemukan'; end if;
+  return result;
+end $$;
+revoke all on function public.ps_add_session_time(uuid,integer) from public,anon,authenticated;
+grant execute on function public.ps_add_session_time(uuid,integer) to anon;
