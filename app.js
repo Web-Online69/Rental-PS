@@ -7,7 +7,7 @@
   const dateKey = d => { const x = new Date(d); return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`; };
   const fmtTime = d => new Date(d).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
   const fmtDate = d => new Date(d).toLocaleDateString('id-ID',{day:'2-digit',month:'short'});
-  let db = null, rows = {units:[],snacks:[],sessions:[],sales:[],settings:{outage_active:false,outage_total_ms:0}}, selectedHours = 1, toastTimer;
+  let db = null, rows = {units:[],snacks:[],sessions:[],sales:[],extensions:[],settings:{outage_active:false,outage_total_ms:0}}, selectedHours = 1, toastTimer;
   const today = dateKey(new Date());
 
   let installPrompt = null;
@@ -24,16 +24,17 @@
   function setSync(ok,label){const el=$('syncState');el.textContent=label|| (ok?'Tersinkron':'Menghubungkan ulang');el.classList.toggle('offline',!ok)}
   async function refresh(){
     if(!db)return;
-    const [units,snacks,sessions,sales,settings]=await Promise.all([
+    const [units,snacks,sessions,sales,settings,extensions]=await Promise.all([
       db.from('ps_units').select('*').eq('active',true).order('created_at'),
       db.from('ps_snacks').select('*').eq('active',true).order('name'),
       db.from('ps_sessions').select('*').order('start_at',{ascending:false}),
       db.from('ps_sales').select('*').order('created_at',{ascending:false}),
-      db.from('ps_settings').select('*').eq('id',1).single()
+      db.from('ps_settings').select('*').eq('id',1).single(),
+      db.from('ps_session_extensions').select('*').order('created_at',{ascending:true})
     ]);
-    const error=[units,snacks,sessions,sales,settings].find(x=>x.error)?.error;
+    const error=[units,snacks,sessions,sales,settings,extensions].find(x=>x.error)?.error;
     if(error){setSync(false,'Gagal memuat');console.error(error);showToast('Data gagal dimuat. Periksa koneksi.');return;}
-    rows={units:units.data||[],snacks:snacks.data||[],sessions:sessions.data||[],sales:sales.data||[],settings:settings.data||{outage_active:false,outage_total_ms:0}};
+    rows={units:units.data||[],snacks:snacks.data||[],sessions:sessions.data||[],sales:sales.data||[],extensions:extensions.data||[],settings:settings.data||{outage_active:false,outage_total_ms:0}};
     setSync(true,'Tersinkron');render();
   }
   function active(s){return !s.end_at}
@@ -49,7 +50,8 @@
   function rentCost(s){return Number(s.package_hours)*Number(s.hourly_rate)+extraCharge(extraMinutes(s),s.hourly_rate)}
   function snackCost(s){return salesFor(s.id).reduce((n,x)=>n+saleTotal(x),0)}
   function totalSession(s){return rentCost(s)+snackCost(s)}
-  function invoiceLines(s){const rate=Number(s.hourly_rate),base=Number(s.package_hours)*rate,minutes=extraMinutes(s),extra=extraCharge(minutes,rate);return `<div class="invoice-line"><span>Main ${s.package_hours} jam</span><strong>${money(base)}</strong></div>${minutes?`<div class="invoice-line"><span>Tambahan main ${durationLabel(minutes)}</span><strong>${money(extra)}</strong></div>`:''}${salesFor(s.id).map(x=>`<div class="invoice-line"><span>${esc(x.snack_name)} × ${x.qty}</span><strong>${money(saleTotal(x))}</strong></div>`).join('')}`}
+  function extensionsFor(id){return rows.extensions.filter(x=>x.session_id===id)}
+  function invoiceLines(s){const rate=Number(s.hourly_rate),base=Number(s.package_hours)*rate,minutes=extraMinutes(s),events=extensionsFor(s.id),logged=events.reduce((n,x)=>n+Number(x.duration_minutes),0),unlogged=Math.max(0,minutes-logged),legacy=unlogged?`<div class="invoice-line"><span>Tambahan ${durationLabel(unlogged)}</span><strong>${money(extraCharge(unlogged,rate))}</strong></div>`:'';return `<div class="invoice-line"><span>Main ${s.package_hours} jam</span><strong>${money(base)}</strong></div>${legacy}${events.map(x=>`<div class="invoice-line"><span>Tambahan ${durationLabel(Number(x.duration_minutes))}</span><strong>${money(x.amount)}</strong></div>`).join('')}${salesFor(s.id).map(x=>`<div class="invoice-line"><span>${esc(x.snack_name)} × ${x.qty}</span><strong>${money(saleTotal(x))}</strong></div>`).join('')}`}
   function render(){renderOptions();renderActive();renderHistory();renderMasters();renderStats();renderReport();$('outageBanner').classList.toggle('hidden',!rows.settings.outage_active);$('powerOutage').disabled=rows.settings.outage_active;$('powerOutage').textContent=rows.settings.outage_active?'Listrik padam':'Mati lampu';}
   function renderOptions(){
     const ps=$('psSelect'), previous=ps.value, busy=new Set(rows.sessions.filter(active).map(s=>s.unit_id));
@@ -64,7 +66,7 @@
   function renderActive(){
     const list=rows.sessions.filter(active).sort((a,b)=>new Date(a.start_at)-new Date(b.start_at));
     $('activeSessions').classList.toggle('empty-state',!list.length);
-    $('activeSessions').innerHTML=list.length?list.map(s=>{const paused=rows.settings.outage_active,choices=Array.from({length:10},(_,i)=>(i+1)*30);return `<article class="session ${paused?'is-paused':''}"><div class="session-top"><div><div class="session-name">${esc(s.customer)}</div><div class="session-meta">${esc(s.unit_name)} · Mulai ${fmtTime(s.start_at)}</div></div></div><div class="invoice-box"><div class="invoice-caption">Rincian tagihan</div><div class="invoice-lines">${invoiceLines(s)}</div><div class="invoice-total"><span>Total</span><strong>${money(totalSession(s))}</strong></div></div><div class="remaining"><span>${paused?'Dijeda karena mati lampu':remainingMs(s)===0?'Waktu paket habis':'Sisa waktu main'}</span><strong>${paused?'DIJEDA':fmtRemain(remainingMs(s))}</strong></div><div class="actions"><div class="add-time-control"><select class="hour-select" data-hour-select aria-label="Pilih tambahan waktu">${choices.map(min=>`<option value="${min}" ${min===60?'selected':''}>${durationLabel(min)} · ${money(extraCharge(min,s.hourly_rate))}</option>`).join('')}</select><button class="small-btn" data-add-hours="${esc(s.id)}" data-rate="${Number(s.hourly_rate)}">Tambah 1 jam · ${money(s.hourly_rate)}</button></div><button class="small-btn finish" data-finish="${esc(s.id)}">Akhiri sesi</button></div></article>`}).join(''):'Belum ada sesi aktif.';
+    $('activeSessions').innerHTML=list.length?list.map(s=>{const paused=rows.settings.outage_active,choices=Array.from({length:10},(_,i)=>(i+1)*30);return `<article class="session ${paused?'is-paused':''}"><div class="session-top"><div><div class="session-name">${esc(s.customer)}</div><div class="session-meta">${esc(s.unit_name)} · Mulai ${fmtTime(s.start_at)}</div></div></div><div class="invoice-box"><div class="invoice-caption">Rincian tagihan</div><div class="invoice-lines">${invoiceLines(s)}</div><div class="invoice-total"><span>Total</span><strong>${money(totalSession(s))}</strong></div></div><div class="remaining"><span>${paused?'Sisa waktu saat mati lampu':remainingMs(s)===0?'Waktu paket habis':'Sisa waktu main'}</span><strong>${fmtRemain(remainingMs(s))}</strong></div><div class="actions"><div class="add-time-control"><select class="hour-select" data-hour-select aria-label="Pilih tambahan waktu">${choices.map(min=>`<option value="${min}" ${min===60?'selected':''}>${durationLabel(min)} · ${money(extraCharge(min,s.hourly_rate))}</option>`).join('')}</select><button class="small-btn" data-add-hours="${esc(s.id)}" data-rate="${Number(s.hourly_rate)}">Tambah 1 jam · ${money(s.hourly_rate)}</button></div><button class="small-btn finish" data-finish="${esc(s.id)}">Akhiri sesi</button></div></article>`}).join(''):'Belum ada sesi aktif.';
     document.querySelectorAll('[data-hour-select]').forEach(select=>select.onchange=()=>{const minutes=Number(select.value),button=select.closest('.add-time-control').querySelector('[data-add-hours]');button.textContent=`Tambah ${durationLabel(minutes)} · ${money(extraCharge(minutes,Number(button.dataset.rate)))}`;});
     document.querySelectorAll('[data-add-hours]').forEach(b=>b.onclick=async()=>{const minutes=Number(b.closest('.add-time-control').querySelector('[data-hour-select]').value),{error}=await db.rpc('ps_add_session_time',{p_session_id:b.dataset.addHours,p_minutes:minutes});if(error){console.error(error);showToast('Gagal menambah waktu. Sesi tetap seperti semula.');return}await refresh();showToast(`Tambahan ${durationLabel(minutes)} · ${money(extraCharge(minutes,Number(b.dataset.rate)))} dicatat.`);});
     document.querySelectorAll('[data-finish]').forEach(b=>b.onclick=async()=>{if(!confirm('Akhiri sesi ini?'))return;const {error}=await db.rpc('ps_finish_session',{p_session_id:b.dataset.finish});if(error){console.error(error);showToast('Gagal mengakhiri sesi.');return}await refresh();showToast('Sesi selesai dicatat.');});
@@ -80,7 +82,7 @@
     document.querySelectorAll('[data-delete-snack]').forEach(b=>b.onclick=async()=>{const x=rows.snacks.find(z=>z.id===b.dataset.deleteSnack);if(!x||!confirm(`Hapus ${x.name} dari master? Rincian penjualan lama tetap tersimpan.`))return;const {error}=await db.from('ps_snacks').update({active:false}).eq('id',x.id);if(error){showToast('Jajanan gagal dihapus.');return}await refresh();});
   }
   function renderReport(){const day=$('reportDate').value||today,ss=rows.sessions.filter(s=>s.end_at&&dateKey(s.end_at)===day),sales=rows.sales.filter(x=>dateKey(x.created_at)===day),rent=ss.reduce((n,s)=>n+rentCost(s),0),snacks=sales.reduce((n,x)=>n+saleTotal(x),0);$('reportRent').textContent=money(rent);$('reportSnacks').textContent=money(snacks);$('reportTotal').textContent=money(rent+snacks);$('reportSessions').textContent=ss.length;$('reportCaption').textContent=new Date(day+'T12:00:00').toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});const items=[...ss.map(s=>({date:s.end_at,title:`Sewa PS · ${s.customer}`,detail:`${s.unit_name} · ${durationLabel(Number(s.package_hours)*60+extraMinutes(s))}`,value:rentCost(s)})),...sales.map(x=>({date:x.created_at,title:`${x.snack_name} × ${x.qty}`,detail:`${x.customer||'Penjualan umum'}${x.unit_name?' · '+x.unit_name:''} · ${money(x.unit_price)} / item`,value:saleTotal(x)}))].sort((a,b)=>new Date(b.date)-new Date(a.date));$('reportList').classList.toggle('empty-state',!items.length);$('reportList').innerHTML=items.length?items.map(x=>`<article class="report-item"><div class="item-main"><strong>${esc(x.title)}</strong><small>${esc(x.detail)} · ${fmtTime(x.date)}</small></div><strong class="item-total">${money(x.value)}</strong></article>`).join(''):'Belum ada transaksi.';}
-  function subscribe(){db.channel('ps-shared-data').on('postgres_changes',{event:'*',schema:'public'},payload=>{if(['ps_units','ps_snacks','ps_sessions','ps_sales','ps_settings'].includes(payload.table))refresh();}).subscribe(status=>{if(status==='SUBSCRIBED')setSync(true,'Tersinkron');else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT')setSync(false,'Menyambungkan…');});}
+  function subscribe(){db.channel('ps-shared-data').on('postgres_changes',{event:'*',schema:'public'},payload=>{if(['ps_units','ps_snacks','ps_sessions','ps_session_extensions','ps_sales','ps_settings'].includes(payload.table))refresh();}).subscribe(status=>{if(status==='SUBSCRIBED')setSync(true,'Tersinkron');else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT')setSync(false,'Menyambungkan…');});}
   async function start(){
     $('reportDate').value=today;
     if(!configured){setSync(false,'Database belum dikonfigurasi');return;}
