@@ -35,7 +35,8 @@
 .history-search{padding:12px 14px 0}
 .history-search input{display:block;width:100%;height:40px;border:1px solid #d9e1eb;border-radius:9px;padding:8px 11px;background:#fff;color:var(--ink);font:inherit;font-size:14px;outline:none}
 .history-search input:focus{border-color:#8298eb;box-shadow:0 0 0 3px #4169e11a}
-.confirm-dialog{display:grid;gap:11px}
+.confirm-dialog{gap:11px}
+.confirm-dialog[open]{display:grid}
 .confirm-brand{display:flex;align-items:center;gap:9px;color:var(--navy);font-size:14px}
 .confirm-brand img{width:32px;height:32px;border-radius:9px;object-fit:cover}
 .confirm-dialog h2{margin:0;font-size:18px}
