@@ -21,3 +21,8 @@
 .rupiah-input input{min-width:0;flex:1;border:0;outline:0;font:inherit;font-size:18px;color:var(--ink)}
 .payment-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:4px}
 .payment-actions .btn{min-height:44px}
+
+.payment-summary{display:grid;gap:7px;padding:11px;border-radius:10px;background:#f3f6fa}
+.payment-summary div{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px}
+.payment-summary span{color:var(--muted)}
+.payment-summary strong{font-variant-numeric:tabular-nums;color:var(--ink)}
