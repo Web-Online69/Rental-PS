@@ -19,6 +19,7 @@ create unique index if not exists ps_units_name_lower_uq on public.ps_units (low
 create table if not exists public.ps_snacks (
   id uuid primary key default gen_random_uuid(),
   name text not null,
+  category text check (category is null or category in ('Teteh','Anto')),
   price integer not null default 0 check (price >= 0),
   active boolean not null default true,
   created_at timestamptz not null default now()
@@ -57,6 +58,7 @@ create table if not exists public.ps_sales (
   unit_name text,
   snack_id uuid references public.ps_snacks(id) on delete set null,
   snack_name text not null,
+  snack_category text check (snack_category is null or snack_category in ('Teteh','Anto')),
   qty integer not null check (qty > 0),
   unit_price integer not null check (unit_price >= 0),
   created_at timestamptz not null default now(),
@@ -187,8 +189,8 @@ begin
     select * into sess from public.ps_sessions where id=p_session_id and end_at is null;
     if not found then raise exception 'Sesi tidak aktif'; end if;
   end if;
-  insert into public.ps_sales(session_id,customer,unit_name,snack_id,snack_name,qty,unit_price,created_by)
-  values(p_session_id,case when p_session_id is null then null else sess.customer end,case when p_session_id is null then null else sess.unit_name end,product.id,product.name,p_qty,product.price,auth.uid()) returning * into result;
+  insert into public.ps_sales(session_id,customer,unit_name,snack_id,snack_name,snack_category,qty,unit_price,created_by)
+  values(p_session_id,case when p_session_id is null then null else sess.customer end,case when p_session_id is null then null else sess.unit_name end,product.id,product.name,product.category,p_qty,product.price,auth.uid()) returning * into result;
   if p_session_id is null and nullif(trim(coalesce(p_buyer,'')),'') is not null then
     update public.ps_sales set customer=trim(p_buyer) where id=result.id returning * into result;
   end if;
@@ -301,8 +303,8 @@ begin
     select * into sess from public.ps_sessions where id=p_session_id and end_at is null;
     if not found then raise exception 'Sesi tidak aktif'; end if;
   end if;
-  insert into public.ps_sales(session_id,customer,unit_name,snack_id,snack_name,qty,unit_price,created_by)
-  values(p_session_id,case when p_session_id is null then null else sess.customer end,case when p_session_id is null then null else sess.unit_name end,product.id,product.name,p_qty,product.price,auth.uid()) returning * into result;
+  insert into public.ps_sales(session_id,customer,unit_name,snack_id,snack_name,snack_category,qty,unit_price,created_by)
+  values(p_session_id,case when p_session_id is null then null else sess.customer end,case when p_session_id is null then null else sess.unit_name end,product.id,product.name,product.category,p_qty,product.price,auth.uid()) returning * into result;
   if p_session_id is null and nullif(trim(coalesce(p_buyer,'')),'') is not null then
     update public.ps_sales set customer=trim(p_buyer) where id=result.id returning * into result;
   end if;
