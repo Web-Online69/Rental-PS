@@ -35,6 +35,13 @@
 .history-search{padding:12px 14px 0}
 .history-search input{display:block;width:100%;height:40px;border:1px solid #d9e1eb;border-radius:9px;padding:8px 11px;background:#fff;color:var(--ink);font:inherit;font-size:14px;outline:none}
 .history-search input:focus{border-color:#8298eb;box-shadow:0 0 0 3px #4169e11a}
+.confirm-dialog{display:grid;gap:11px}
+.confirm-brand{display:flex;align-items:center;gap:9px;color:var(--navy);font-size:14px}
+.confirm-brand img{width:32px;height:32px;border-radius:9px;object-fit:cover}
+.confirm-dialog h2{margin:0;font-size:18px}
+.confirm-dialog p{margin:0;color:#596a80;font-size:14px;line-height:1.5}
+.btn.danger{background:#fff0f0;color:#a63d3d;border:1px solid #f0cece}
+@media(max-width:560px){.form select{height:37px!important;padding:5px 8px!important;font-size:13px!important;line-height:1.2}.form select option{font-size:13px}}
 .sale-invoice-line{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;align-items:center;gap:6px}
 .sale-edit-btn{flex:0 0 auto;border:1px solid #dce5f3;border-radius:7px;background:#f5f8ff;color:#3453b0;padding:4px 9px;font-size:12px;font-weight:700}
 .sale-delete-btn{flex:0 0 auto;border:1px solid #f2d8d8;border-radius:7px;background:#fff6f6;color:#a13d3d;padding:4px 9px;font-size:12px;font-weight:700}
