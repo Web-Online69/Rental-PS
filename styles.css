@@ -111,7 +111,8 @@ main .search-select-native{position:absolute!important;width:1px!important;heigh
 .snack-price-group h4{display:flex;justify-content:space-between;align-items:center;margin:8px 8px 3px;color:#718096;font-size:11px;font-weight:750}
 .snack-price-group h4 span{font-weight:600}
 .snack-group-empty{margin:0;padding:8px 5px;color:var(--muted);font-size:12px;text-align:center}
-.report-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+.report-stats{grid-template-columns:repeat(5,minmax(0,1fr))}
 .report-stats strong{font-size:18px}
 .print-summary{grid-template-columns:repeat(3,1fr)!important}
+@media(max-width:820px){.report-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:560px){.report-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.report-stats article{padding:10px}.report-stats strong{font-size:16px}.snack-master-groups{padding:0 10px 10px}}
