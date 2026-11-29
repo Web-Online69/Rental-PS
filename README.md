@@ -19,6 +19,10 @@ Mode tautan publik dipilih untuk penggunaan pribadi tanpa login. Jangan sebarkan
 
 Tombol **Mati lampu** menjeda sisa waktu semua sesi aktif. Saat **Listrik menyala**, hitungan berlanjut. Tarif paket dan penjualan jajanan tidak berubah akibat jeda.
 
+## Tarif tambahan main
+
+Tambahan main bisa dipilih per 30 menit. Setiap jam dihitung sesuai tarif PS, dan tambahan 30 menit dikenakan Rp3.000; contoh 1 jam 30 menit pada tarif Rp5.000/jam menjadi Rp8.000.
+
 ## Database
 
 Supabase project ref: `tyujewmxyezswzxygymx` (Free, estimasi `$0/bulan`). Database lain tidak diubah.
