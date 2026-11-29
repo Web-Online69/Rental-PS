@@ -17,7 +17,7 @@ Mode tautan publik dipilih untuk penggunaan pribadi tanpa login. Jangan sebarkan
 
 ## Cara kerja listrik padam
 
-Tombol **Mati lampu** menjeda sisa waktu semua sesi aktif dan tetap menampilkan jumlah waktu yang tersisa saat listrik padam. Saat **Listrik menyala**, hitungan berlanjut dari sisa waktu tersebut. Tarif paket dan penjualan jajanan tidak berubah akibat jeda.
+Tombol **Mati lampu** menjeda sisa waktu semua sesi aktif dan tetap menampilkan jumlah waktu yang tersisa saat listrik padam. Saat **Listrik menyala**, hitungan berlanjut dari sisa waktu tersebut dan jam listrik kembali menyala tercatat pada sesi. Tarif paket dan penjualan jajanan tidak berubah akibat jeda.
 
 ## Tarif tambahan main
 
