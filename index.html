@@ -7,12 +7,12 @@
   <meta name="application-name" content="Rental PS">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <link rel="manifest" href="manifest.webmanifest?v=11">
+  <link rel="manifest" href="manifest.webmanifest?v=12">
   <link rel="icon" href="icons/icon-192.png" type="image/png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <meta name="description" content="Pencatatan rental PS dan jajanan secara online untuk dua admin.">
   <title>Catatan Rental PS</title>
-  <link rel="stylesheet" href="styles.css?v=manual-pay-11">
+  <link rel="stylesheet" href="styles.css?v=snack-edit-12">
 </head>
 <body>
   <div id="app" class="app">
@@ -65,11 +65,12 @@
       </section>
     </main>
     <dialog id="paymentDialog" class="payment-dialog"><form id="paymentForm"><h2>Akhiri sesi dadakan</h2><p>Waktu main dan nominal awal dihitung otomatis. Nominal sewa PS dapat diedit; jajanan dihitung terpisah.</p><div class="payment-summary"><div><span>Waktu main efektif</span><strong id="playedTimeText">0 menit</strong></div><div><span>Nominal sesuai tarif</span><strong id="suggestedRentText">Rp0</strong></div></div><label for="paidRentInput">Nominal sewa PS yang dibayar</label><div class="rupiah-input"><span>Rp</span><input id="paidRentInput" type="text" inputmode="numeric" autocomplete="off" placeholder="0" required></div><div class="payment-actions"><button id="cancelPayment" class="btn ghost" type="button">Batal</button><button id="savePayment" class="btn primary" type="submit">Catat & akhiri</button></div></form></dialog>
+    <dialog id="saleEditDialog" class="payment-dialog"><form id="saleEditForm"><h2>Ubah transaksi jajanan</h2><p>Perubahan ini hanya mengoreksi transaksi yang dipilih.</p><input id="saleEditId" type="hidden"><label>Nama jajanan<input id="saleEditName" maxlength="100" required></label><label>Jumlah<input id="saleEditQty" type="number" min="1" step="1" inputmode="numeric" required></label><label>Harga satuan (Rp)<input id="saleEditPrice" type="number" min="0" step="500" inputmode="numeric" required></label><div class="payment-actions"><button id="cancelSaleEdit" class="btn ghost" type="button">Batal</button><button id="saveSaleEdit" class="btn primary" type="submit">Simpan perubahan</button></div></form></dialog>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
   </div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
-  <script src="app.js?v=manual-pay-11"></script>
-  <script>if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js?v=11').catch(console.error));</script>
+  <script src="app.js?v=snack-edit-12"></script>
+  <script>if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js?v=12').catch(console.error));</script>
 </body>
 </html>
