@@ -7,12 +7,12 @@
   <meta name="application-name" content="Rental PS">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <link rel="manifest" href="manifest.webmanifest?v=19">
+  <link rel="manifest" href="manifest.webmanifest?v=20">
   <link rel="icon" href="icons/icon-192.png" type="image/png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <meta name="description" content="Pencatatan rental PS dan jajanan secara online untuk dua admin.">
   <title>Catatan Rental PS</title>
-  <link rel="stylesheet" href="styles.css?v=search-picker-19">
+  <link rel="stylesheet" href="styles.css?v=bms-select-20">
 </head>
 <body>
   <div id="app" class="app">
@@ -32,15 +32,15 @@
           <div class="column">
             <section class="card"><div class="card-head"><div><h2>Mulai sesi</h2><p>Tarif dan unit mengikuti master PS.</p></div></div><form id="sessionForm" class="form">
               <label>Nama pelanggan<input id="customer" required maxlength="80" placeholder="Masukkan nama"></label>
-              <label>Unit PS<div class="select-stack"><input id="psSearch" class="select-search" type="search" placeholder="Cari unit PS…" autocomplete="off"><select id="psSelect" required></select></div></label>
+              <label>Unit PS<select id="psSelect" required></select></label>
               <div><span class="label">Paket main</span><div class="choice-group"><button type="button" class="choice active" data-hours="1">1 jam</button><button type="button" class="choice" data-hours="2">2 jam</button><button type="button" class="choice" data-hours="3">3 jam</button></div></div>
               <div class="price-line"><span id="rateText">Tarif sesi</span><strong id="sessionPrice">Rp0</strong></div>
               <button class="btn primary wide" type="submit">Mulai sesi</button>
             </form></section>
             <section class="card"><div class="card-head"><div><h2>Catat jajanan</h2><p>Pilih pelanggan aktif atau penjualan umum.</p></div></div><form id="saleForm" class="form">
-              <label>Pelanggan / sesi<div class="select-stack"><input id="sessionSearch" class="select-search" type="search" placeholder="Cari pelanggan atau sesi…" autocomplete="off"><select id="saleSession"></select></div></label>
+              <label>Pelanggan / sesi<select id="saleSession"></select></label>
               <label id="buyerWrap">Nama pembeli<input id="buyer" maxlength="80" placeholder="Opsional"></label>
-              <label>Jajanan<div class="select-stack"><input id="snackSearch" class="select-search" type="search" placeholder="Cari jajanan…" autocomplete="off"><select id="snackSelect"></select></div></label>
+              <label>Jajanan<select id="snackSelect"></select></label>
               <label>Jumlah<input id="saleQty" type="number" min="1" step="1" value="1" inputmode="numeric" required></label>
               <button class="btn primary wide" type="submit">Catat penjualan</button>
             </form></section>
@@ -72,7 +72,7 @@
   </div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
-  <script src="app.js?v=search-picker-19"></script>
-  <script>if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js?v=18').catch(console.error));</script>
+  <script src="app.js?v=bms-select-20"></script>
+  <script>if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js?v=19').catch(console.error));</script>
 </body>
 </html>
