@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Catatan Rental PS",
+  "name": "Rental PS",
   "short_name": "Rental PS",
-  "description": "Catatan sesi rental PlayStation dan penjualan jajanan.",
+  "description": "Aplikasi pencatatan Rental PS dan jajanan.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
