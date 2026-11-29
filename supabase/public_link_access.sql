@@ -13,3 +13,4 @@ grant execute on function public.ps_finish_session(uuid) to anon;
 grant execute on function public.ps_set_power_outage(boolean) to anon;
 grant execute on function public.ps_record_sale(uuid,text,uuid,integer) to anon;
 grant execute on function public.ps_add_session_time(uuid,integer) to anon;
+grant select,insert on public.ps_session_extensions to anon;
