@@ -102,3 +102,14 @@ main .search-select-native{position:absolute!important;width:1px!important;heigh
   .print-table tr{break-inside:avoid}
   .print-footer{display:flex;justify-content:space-between;margin-top:12px;padding-top:6px;border-top:1px solid #999;font-size:8pt}
 }
+/* Separate snack master groups and six independent report totals. */
+.snack-master-groups{display:grid;gap:10px;padding:0 14px 14px}
+.snack-master-group{border:1px solid var(--line);border-radius:11px;overflow:hidden;background:#fbfcfe}
+.snack-master-group h3{display:flex;justify-content:space-between;align-items:center;margin:0;padding:10px 12px;background:#f3f6fb;font-size:13px;color:#34465f}
+.snack-master-group h3 span{font-size:11px;color:var(--muted);font-weight:600}
+.snack-master-group .list{padding:8px;gap:6px}
+.snack-group-empty{margin:0;padding:8px 5px;color:var(--muted);font-size:12px;text-align:center}
+.report-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+.report-stats strong{font-size:18px}
+.print-summary{grid-template-columns:repeat(3,1fr)!important}
+@media(max-width:560px){.report-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.report-stats article{padding:10px}.report-stats strong{font-size:16px}.snack-master-groups{padding:0 10px 10px}}

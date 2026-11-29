@@ -9,7 +9,7 @@ Aplikasi dapat dipasang di layar utama HP sebagai PWA. PWA menyimpan shell aplik
 - `index.html`, `styles.css`, `app.js`: aplikasi web statis.
 - `config.js`: URL dan publishable key Supabase. Tidak berisi service key.
 - `manifest.webmanifest`, `service-worker.js`, `icons/`: pengaturan PWA, cache shell, dan ikon Blessing Game.
-- `supabase/schema.sql`: skema, seed enam unit PS, RLS, transaksi, dan sinkronisasi Realtime. `supabase/public_link_access.sql` membuka akses tanpa login.
+- `supabase/schema.sql`: skema, seed enam unit PS, RLS, transaksi, dan sinkronisasi Realtime. `supabase/public_link_access.sql` membuka akses tanpa login. Master jajanan dikelompokkan otomatis berdasarkan harga Rp1.000, Rp2.000, dan harga lainnya; rekap, cetak/PDF, dan CSV memisahkan total tiap kelompok berdasarkan harga yang tercatat saat transaksi.
 - `supabase/transaction_unlocks.sql`: migrasi satu kali untuk penguncian transaksi setelah 24 jam dan pembukaan kunci 10 menit.
 
 ## Akses
