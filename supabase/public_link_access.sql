@@ -18,3 +18,5 @@ grant select,insert on public.ps_session_extensions to anon;
 grant execute on function public.ps_finish_session_paid(uuid,integer) to anon;
 
 grant execute on function public.ps_finish_session_early(uuid,integer,integer) to anon;
+grant select on public.ps_transaction_unlocks to anon;
+grant execute on function public.ps_unlock_transaction(text,uuid) to anon;

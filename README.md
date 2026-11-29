@@ -10,6 +10,7 @@ Aplikasi dapat dipasang di layar utama HP sebagai PWA. PWA menyimpan shell aplik
 - `config.js`: URL dan publishable key Supabase. Tidak berisi service key.
 - `manifest.webmanifest`, `service-worker.js`, `icons/`: pengaturan PWA, cache shell, dan ikon Blessing Game.
 - `supabase/schema.sql`: skema, seed enam unit PS, RLS, transaksi, dan sinkronisasi Realtime. `supabase/public_link_access.sql` membuka akses tanpa login.
+- `supabase/transaction_unlocks.sql`: migrasi satu kali untuk penguncian transaksi setelah 24 jam dan pembukaan kunci 10 menit.
 
 ## Akses
 
@@ -22,6 +23,12 @@ Tombol **Mati lampu** menjeda sisa waktu semua sesi aktif dan tetap menampilkan 
 ## Tarif tambahan main
 
 Tambahan main bisa dipilih per 30 menit dan setiap penambahan dicatat pada baris faktur tersendiri. Setiap jam dihitung sesuai tarif PS, dan tambahan 30 menit dikenakan Rp3.000; contoh 1 jam 30 menit pada tarif Rp5.000/jam menjadi Rp8.000.
+
+## Kunci transaksi
+
+Transaksi sewa mulai terkunci 24 jam setelah sesi selesai. Transaksi jajanan terkunci 24 jam setelah dicatat. Untuk koreksi, pilih **Buka kunci** pada transaksi; perubahan tersedia selama 10 menit, kemudian terkunci kembali. Jalankan `supabase/transaction_unlocks.sql` sekali di SQL Editor proyek Rental PS agar pembukaan kunci tersimpan dan tersinkron antarperangkat.
+
+Saat sesi diakhiri, masukkan uang yang diterima. Total tagihan mencakup sewa PS dan jajanan yang dicatat ke sesi. Sistem menampilkan kembalian dan menolak pembayaran yang kurang.
 
 ## Database
 

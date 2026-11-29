@@ -44,6 +44,11 @@
 .btn.danger{background:#fff0f0;color:#a63d3d;border:1px solid #f0cece}
 @media(max-width:560px){.form select{height:37px!important;padding:5px 8px!important;font-size:13px!important;line-height:1.2}.form select option{font-size:13px}}
 .sale-invoice-line{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;align-items:center;gap:6px}
+.transaction-lock{display:inline-block;border-radius:999px;padding:4px 7px;background:#fff1d9;color:#8b5200;font-size:11px;font-weight:750;white-space:nowrap}
+.unlock-btn{background:#fff1d9;color:#8b5200}
+.cash-change{display:flex;justify-content:space-between;align-items:center;border-radius:10px;background:#e8f7f0;color:#246648;padding:12px 14px;font-weight:700;margin:12px 0}
+.cash-change strong{font-size:20px;font-variant-numeric:tabular-nums}
+.cash-short{color:#a54444;background:#fff0f0;padding:8px 10px;border-radius:8px;margin:8px 0;font-size:13px}
 .sale-edit-btn{flex:0 0 auto;border:1px solid #dce5f3;border-radius:7px;background:#f5f8ff;color:#3453b0;padding:4px 9px;font-size:12px;font-weight:700}
 .sale-delete-btn{flex:0 0 auto;border:1px solid #f2d8d8;border-radius:7px;background:#fff6f6;color:#a13d3d;padding:4px 9px;font-size:12px;font-weight:700}
 .report-item .sale-edit-btn{margin-left:2px}
