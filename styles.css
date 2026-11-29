@@ -47,3 +47,8 @@
 .sale-edit-btn{flex:0 0 auto;border:1px solid #dce5f3;border-radius:7px;background:#f5f8ff;color:#3453b0;padding:4px 9px;font-size:12px;font-weight:700}
 .sale-delete-btn{flex:0 0 auto;border:1px solid #f2d8d8;border-radius:7px;background:#fff6f6;color:#a13d3d;padding:4px 9px;font-size:12px;font-weight:700}
 .report-item .sale-edit-btn{margin-left:2px}
+.select-stack{display:grid;gap:6px}
+.form .select-search{height:36px;padding:6px 10px;border-radius:8px;font-size:13px;font-weight:500}
+.form .select-search::placeholder{color:#8996a8}
+.form .select-search:focus{border-color:#8298eb;box-shadow:0 0 0 3px #4169e11a}
+@media(max-width:560px){.form .select-search{height:33px!important;padding:5px 9px!important;font-size:12px!important}.select-stack{gap:5px}}
