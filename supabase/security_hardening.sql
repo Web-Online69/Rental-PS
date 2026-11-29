@@ -77,8 +77,8 @@ begin
     select * into sess from public.ps_sessions where id=p_session_id and end_at is null;
     if not found then raise exception 'Sesi tidak aktif'; end if;
   end if;
-  insert into public.ps_sales(session_id,customer,unit_name,snack_id,snack_name,qty,unit_price,created_by)
-  values(p_session_id,case when p_session_id is null then null else sess.customer end,case when p_session_id is null then null else sess.unit_name end,product.id,product.name,p_qty,product.price,auth.uid()) returning * into result;
+  insert into public.ps_sales(session_id,customer,unit_name,snack_id,snack_name,snack_category,qty,unit_price,created_by)
+  values(p_session_id,case when p_session_id is null then null else sess.customer end,case when p_session_id is null then null else sess.unit_name end,product.id,product.name,product.category,p_qty,product.price,auth.uid()) returning * into result;
   if p_session_id is null and nullif(trim(coalesce(p_buyer,'')),'') is not null then
     update public.ps_sales set customer=trim(p_buyer) where id=result.id returning * into result;
   end if;

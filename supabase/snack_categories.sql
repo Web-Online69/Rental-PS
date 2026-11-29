@@ -11,6 +11,12 @@ BEGIN
   END IF;
 END $$;
 
+UPDATE public.ps_snacks SET category='Anto' WHERE category IS NULL;
+UPDATE public.ps_sales s SET snack_category=p.category FROM public.ps_snacks p WHERE s.snack_category IS NULL AND s.snack_id=p.id;
+UPDATE public.ps_sales SET snack_category='Anto' WHERE snack_category IS NULL;
+ALTER TABLE public.ps_snacks ALTER COLUMN category SET NOT NULL;
+ALTER TABLE public.ps_sales ALTER COLUMN snack_category SET NOT NULL;
+
 CREATE OR REPLACE FUNCTION public.ps_record_sale(p_session_id uuid,p_buyer text,p_snack_id uuid,p_qty integer)
 RETURNS public.ps_sales
 LANGUAGE plpgsql

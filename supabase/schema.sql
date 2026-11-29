@@ -19,7 +19,7 @@ create unique index if not exists ps_units_name_lower_uq on public.ps_units (low
 create table if not exists public.ps_snacks (
   id uuid primary key default gen_random_uuid(),
   name text not null,
-  category text check (category is null or category in ('Teteh','Anto')),
+  category text not null check (category in ('Teteh','Anto')),
   price integer not null default 0 check (price >= 0),
   active boolean not null default true,
   created_at timestamptz not null default now()
@@ -58,7 +58,7 @@ create table if not exists public.ps_sales (
   unit_name text,
   snack_id uuid references public.ps_snacks(id) on delete set null,
   snack_name text not null,
-  snack_category text check (snack_category is null or snack_category in ('Teteh','Anto')),
+  snack_category text not null check (snack_category in ('Teteh','Anto')),
   qty integer not null check (qty > 0),
   unit_price integer not null check (unit_price >= 0),
   created_at timestamptz not null default now(),
