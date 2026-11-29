@@ -7,12 +7,12 @@
   <meta name="application-name" content="Rental PS">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <link rel="manifest" href="manifest.webmanifest?v=22">
+  <link rel="manifest" href="manifest.webmanifest?v=24">
   <link rel="icon" href="icons/icon-192.png" type="image/png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <meta name="description" content="Pencatatan rental PS dan jajanan secara online untuk dua admin.">
   <title>Catatan Rental PS</title>
-  <link rel="stylesheet" href="styles.css?v=rekap-search-22">
+  <link rel="stylesheet" href="styles.css?v=rekap-detail-24">
 </head>
 <body>
   <div id="app" class="app">
@@ -59,9 +59,9 @@
         </div>
       </section>
       <section id="page-reports" class="page hidden">
-        <div class="page-title"><div><p class="eyebrow">LAPORAN</p><h1>Rekap pemasukan</h1><p>Rincian sewa dan tiap jajanan pada tanggal terpilih.</p></div><label class="date-picker">Tanggal<input id="reportDate" type="date"></label></div>
+        <div class="page-title"><div><p class="eyebrow">LAPORAN</p><h1>Rekap pemasukan</h1><p>Pilih periode dan jenis transaksi untuk melihat laporan terperinci.</p></div></div>
         <section class="stats report-stats"><article><span>Sewa PS</span><strong id="reportRent">Rp0</strong></article><article><span>Jajanan</span><strong id="reportSnacks">Rp0</strong></article><article><span>Total masuk</span><strong id="reportTotal">Rp0</strong></article><article><span>Sesi selesai</span><strong id="reportSessions">0</strong></article></section>
-        <section class="card"><div class="card-head"><div><h2>Rincian transaksi</h2><p id="reportCaption"></p></div><button id="exportCsv" class="btn ghost">Unduh CSV</button></div><div class="report-tools"><input id="reportSearch" type="search" placeholder="Cari pelanggan, unit PS, atau jajanan" aria-label="Cari transaksi rekap"><select id="reportType" aria-label="Filter jenis transaksi"><option value="all">Semua jenis transaksi</option><option value="rent">Sewa PS</option><option value="snack">Jajanan</option></select></div><p id="reportCount" class="report-count"></p><div id="reportList" class="list empty-state">Belum ada transaksi.</div><div id="reportMoreWrap" class="history-more hidden"><button id="reportNext" class="btn ghost" type="button">Berikutnya</button></div></section>
+        <section class="card"><div class="card-head"><div><h2>Rincian transaksi</h2><p id="reportCaption"></p></div><div class="report-actions"><button id="exportCsv" class="btn ghost" type="button">Unduh CSV</button><button id="printReportButton" class="btn primary" type="button">Cetak / PDF</button></div></div><div class="report-tools"><label>Dari<input id="reportDateFrom" type="date"></label><label>Sampai<input id="reportDateTo" type="date"></label><label>Jenis transaksi<select id="reportType" aria-label="Filter jenis transaksi"><option value="all">Semua</option><option value="rent">Sewa PS</option><option value="snack">Jajanan</option></select></label><label class="report-search-field">Cari<input id="reportSearch" type="search" placeholder="Pelanggan, unit PS, atau jajanan" aria-label="Cari transaksi rekap"></label><div class="report-month-close"><label>Bulan untuk closing<input id="reportMonth" type="month"></label><button id="closeMonth" class="btn warning" type="button">Tutup Bulan</button></div></div><p id="reportCount" class="report-count"></p><div id="reportList" class="list empty-state">Belum ada transaksi.</div><div id="reportMoreWrap" class="history-more hidden"><button id="reportNext" class="btn ghost" type="button">Berikutnya</button></div></section><section id="printReport" class="print-only" aria-label="Laporan siap cetak"></section>
       </section>
     </main>
     <dialog id="paymentDialog" class="payment-dialog"><form id="paymentForm"><h2>Akhiri sesi dadakan</h2><p>Nominal awal mengikuti tarif dan bisa diedit. Contoh: 5.000 berarti lima ribu rupiah.</p><div class="payment-summary"><div><span>Waktu main efektif</span><strong id="playedTimeText">0 menit</strong></div><div><span>Nominal sesuai tarif</span><strong id="suggestedRentText">Rp0</strong></div></div><label for="paidRentInput">Nominal sewa PS yang dibayar</label><div class="rupiah-input"><span>Rp</span><input id="paidRentInput" type="text" inputmode="numeric" autocomplete="off" placeholder="0" required></div><div class="payment-actions"><button id="cancelPayment" class="btn ghost" type="button">Batal</button><button id="savePayment" class="btn primary" type="submit">Catat & akhiri</button></div></form></dialog>
@@ -72,7 +72,7 @@
   </div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
-  <script src="app.js?v=rekap-search-22"></script>
-  <script>if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js?v=21').catch(console.error));</script>
+  <script src="app.js?v=rekap-detail-24"></script>
+  <script>if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js?v=23').catch(console.error));</script>
 </body>
 </html>
