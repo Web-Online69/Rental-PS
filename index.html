@@ -7,12 +7,12 @@
   <meta name="application-name" content="Rental PS">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <link rel="manifest" href="manifest.webmanifest?v=13">
+  <link rel="manifest" href="manifest.webmanifest?v=16">
   <link rel="icon" href="icons/icon-192.png" type="image/png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <meta name="description" content="Pencatatan rental PS dan jajanan secara online untuk dua admin.">
   <title>Catatan Rental PS</title>
-  <link rel="stylesheet" href="styles.css?v=amount-fix-13">
+  <link rel="stylesheet" href="styles.css?v=history-search-16">
 </head>
 <body>
   <div id="app" class="app">
@@ -47,7 +47,7 @@
           </div>
           <div class="column">
             <section class="card"><div class="card-head"><div><h2>Sesi sedang berjalan</h2><p>Sisa waktu berhenti otomatis saat listrik padam.</p></div><button id="powerOutage" class="btn warning">Mati lampu</button></div><div id="activeSessions" class="list empty-state">Belum ada sesi aktif.</div></section>
-            <section class="card"><div class="card-head"><div><h2>Riwayat hari ini</h2><p>Sesi selesai dan rincian jajanan.</p></div></div><div id="history" class="list empty-state">Belum ada catatan hari ini.</div></section>
+            <section class="card"><div class="card-head"><div><h2>Riwayat hari ini</h2><p>Sesi selesai dan rincian jajanan.</p></div></div><div class="history-search"><input id="historySearch" type="search" placeholder="Cari nama, unit PS, atau jajanan" aria-label="Cari riwayat"></div><div id="history" class="list empty-state">Belum ada catatan hari ini.</div><div id="historyMoreWrap" class="history-more hidden"><button id="historyNext" class="btn ghost" type="button">Berikutnya</button></div></section>
           </div>
         </div>
       </section>
@@ -71,7 +71,7 @@
   </div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
-  <script src="app.js?v=amount-fix-13"></script>
-  <script>if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js?v=12').catch(console.error));</script>
+  <script src="app.js?v=history-search-16"></script>
+  <script>if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js?v=15').catch(console.error));</script>
 </body>
 </html>
