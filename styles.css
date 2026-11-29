@@ -29,6 +29,12 @@
 .payment-dialog input:not([type=hidden]){width:100%;height:44px;border:1px solid #d9e1eb;border-radius:9px;padding:9px 11px;color:var(--ink);outline:none}
 .payment-dialog input:focus{border-color:#8298eb;box-shadow:0 0 0 3px #4169e11a}
 .payment-dialog .rupiah-input input{width:auto;height:auto;border:0;padding:0;box-shadow:none}
+.history-more{display:flex;justify-content:center;padding:0 16px 16px}
+.history-more .btn{min-width:150px}
+@media(max-width:560px){.form select{height:40px!important;padding:6px 10px;font-size:14px}.sync-pill{font-size:11px}.toast{font-size:14px;padding:9px 13px}}
+.history-search{padding:12px 14px 0}
+.history-search input{display:block;width:100%;height:40px;border:1px solid #d9e1eb;border-radius:9px;padding:8px 11px;background:#fff;color:var(--ink);font:inherit;font-size:14px;outline:none}
+.history-search input:focus{border-color:#8298eb;box-shadow:0 0 0 3px #4169e11a}
 .sale-invoice-line{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;align-items:center;gap:6px}
 .sale-edit-btn{flex:0 0 auto;border:1px solid #dce5f3;border-radius:7px;background:#f5f8ff;color:#3453b0;padding:4px 9px;font-size:12px;font-weight:700}
 .sale-delete-btn{flex:0 0 auto;border:1px solid #f2d8d8;border-radius:7px;background:#fff6f6;color:#a13d3d;padding:4px 9px;font-size:12px;font-weight:700}
