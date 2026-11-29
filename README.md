@@ -1,26 +1,16 @@
 # Catatan Rental PS Online
 
-Aplikasi mobile-first untuk dua admin. Data sesi, tarif, penjualan jajanan, dan status listrik disimpan di Supabase baru `catatan-rental-ps-online`, terpisah dari database lain, dan disinkronkan antar-perangkat. GitHub dipakai sebagai repositori kode.
+Aplikasi mobile-first tanpa login untuk pemakaian pribadi. Data sesi, tarif, penjualan jajanan, dan status listrik disimpan di Supabase baru `catatan-rental-ps-online`, terpisah dari database lain, dan disinkronkan antar-perangkat. Siapa pun yang memiliki URL dapat membaca dan mengubah data. GitHub dipakai sebagai repositori kode.
 
 ## Isi proyek
 
 - `index.html`, `styles.css`, `app.js`: aplikasi web statis.
 - `config.js`: URL dan publishable key Supabase. Tidak berisi service key.
-- `supabase/schema.sql`: skema, seed enam unit PS, RLS, transaksi, dan sinkronisasi Realtime. Skema ini juga mencakup hardening keamanan.
+- `supabase/schema.sql`: skema, seed enam unit PS, RLS, transaksi, dan sinkronisasi Realtime. `supabase/public_link_access.sql` membuka akses tanpa login.
 
-## Menyiapkan dua akun admin
+## Akses
 
-1. Di Supabase Authentication, buat akun email untuk kedua admin.
-2. Jalankan di SQL Editor, ganti alamat dengan email kedua admin:
-
-```sql
-insert into public.ps_admins(email, role) values
-  ('email-pemilik@example.com', 'owner'),
-  ('email-admin-kedua@example.com', 'admin')
-on conflict (email) do update set role=excluded.role;
-```
-
-3. Masuk dari aplikasi dengan email dan kata sandi masing-masing. Jangan taruh kata sandi di repo.
+Mode tautan publik dipilih untuk penggunaan pribadi tanpa login. Jangan sebarkan URL; siapa pun yang mendapatkannya bisa melihat dan mengubah seluruh catatan Rental PS.
 
 ## Cara kerja listrik padam
 
