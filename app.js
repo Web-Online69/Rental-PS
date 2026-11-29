@@ -7,15 +7,13 @@
   const dateKey = d => { const x = new Date(d); return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`; };
   const fmtTime = d => new Date(d).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
   const fmtDate = d => new Date(d).toLocaleDateString('id-ID',{day:'2-digit',month:'short'});
-  let db = null, user = null, rows = {units:[],snacks:[],sessions:[],sales:[],settings:{outage_active:false,outage_total_ms:0}}, selectedHours = 1, toastTimer;
+  let db = null, rows = {units:[],snacks:[],sessions:[],sales:[],settings:{outage_active:false,outage_total_ms:0}}, selectedHours = 1, toastTimer;
   const today = dateKey(new Date());
 
   function showToast(message){const el=$('toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2500)}
   function setSync(ok,label){const el=$('syncState');el.textContent=label|| (ok?'Tersinkron':'Menghubungkan ulang');el.classList.toggle('offline',!ok)}
-  function showLogin(message=''){ $('app').classList.add('hidden');$('login').classList.remove('hidden');$('loginMessage').textContent=message; }
-  function showApp(){ $('login').classList.add('hidden');$('app').classList.remove('hidden'); }
   async function refresh(){
-    if(!db||!user)return;
+    if(!db)return;
     const [units,snacks,sessions,sales,settings]=await Promise.all([
       db.from('ps_units').select('*').eq('active',true).order('created_at'),
       db.from('ps_snacks').select('*').eq('active',true).order('name'),
@@ -67,17 +65,15 @@
     document.querySelectorAll('[data-delete-snack]').forEach(b=>b.onclick=async()=>{const x=rows.snacks.find(z=>z.id===b.dataset.deleteSnack);if(!x||!confirm(`Hapus ${x.name} dari master? Rincian penjualan lama tetap tersimpan.`))return;const {error}=await db.from('ps_snacks').update({active:false}).eq('id',x.id);if(error){showToast('Jajanan gagal dihapus.');return}await refresh();});
   }
   function renderReport(){const day=$('reportDate').value||today,ss=rows.sessions.filter(s=>s.end_at&&dateKey(s.end_at)===day),sales=rows.sales.filter(x=>dateKey(x.created_at)===day),rent=ss.reduce((n,s)=>n+rentCost(s),0),snacks=sales.reduce((n,x)=>n+saleTotal(x),0);$('reportRent').textContent=money(rent);$('reportSnacks').textContent=money(snacks);$('reportTotal').textContent=money(rent+snacks);$('reportSessions').textContent=ss.length;$('reportCaption').textContent=new Date(day+'T12:00:00').toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});const items=[...ss.map(s=>({date:s.end_at,title:`Sewa PS · ${s.customer}`,detail:`${s.unit_name} · ${Number(s.package_hours)+Number(s.extra_hours)} jam`,value:rentCost(s)})),...sales.map(x=>({date:x.created_at,title:`${x.snack_name} × ${x.qty}`,detail:`${x.customer||'Penjualan umum'}${x.unit_name?' · '+x.unit_name:''} · ${money(x.unit_price)} / item`,value:saleTotal(x)}))].sort((a,b)=>new Date(b.date)-new Date(a.date));$('reportList').classList.toggle('empty-state',!items.length);$('reportList').innerHTML=items.length?items.map(x=>`<article class="report-item"><div class="item-main"><strong>${esc(x.title)}</strong><small>${esc(x.detail)} · ${fmtTime(x.date)}</small></div><strong class="item-total">${money(x.value)}</strong></article>`).join(''):'Belum ada transaksi.';}
-  async function login(email,password){const {data,error}=await db.auth.signInWithPassword({email,password});if(error)throw error;user=data.user;const {data:admin,error:adminError}=await db.from('ps_admins').select('email').eq('email',email.toLowerCase()).maybeSingle();if(adminError||!admin){await db.auth.signOut();user=null;throw new Error('Email ini belum didaftarkan sebagai admin Rental PS.');}showApp();await refresh();subscribe();}
   function subscribe(){db.channel('ps-shared-data').on('postgres_changes',{event:'*',schema:'public'},payload=>{if(['ps_units','ps_snacks','ps_sessions','ps_sales','ps_settings'].includes(payload.table))refresh();}).subscribe(status=>{if(status==='SUBSCRIBED')setSync(true,'Tersinkron');else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT')setSync(false,'Menyambungkan…');});}
   async function start(){
     $('reportDate').value=today;
-    if(!configured){showLogin('Pengaturan database belum dipasang.');return;}
-    db=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
-    const {data:{session}}=await db.auth.getSession();if(session){user=session.user;const {data:admin}=await db.from('ps_admins').select('email').eq('email',(user.email||'').toLowerCase()).maybeSingle();if(admin){showApp();await refresh();subscribe();return}await db.auth.signOut();}
-    showLogin();
+    if(!configured){setSync(false,'Database belum dikonfigurasi');return;}
+    db=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey);
+    setSync(false,'Menghubungkan…');
+    await refresh();
+    subscribe();
   }
-  $('loginForm').onsubmit=async e=>{e.preventDefault();if(!db){$('loginMessage').textContent='Database belum dikonfigurasi.';return}const button=$('loginForm').querySelector('button[type=submit]');button.disabled=true;$('loginMessage').textContent='Memeriksa akun…';try{await login($('email').value.trim(),$('password').value);$('password').value='';}catch(error){$('loginMessage').textContent=error.message||'Tidak dapat masuk. Periksa email, kata sandi, dan koneksi.';}finally{button.disabled=false;}};
-  $('logoutBtn').onclick=async()=>{await db.auth.signOut();user=null;showLogin();};
   document.querySelectorAll('[data-page]').forEach(btn=>btn.onclick=()=>{document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t===btn));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('hidden',p.id!=='page-'+btn.dataset.page));if(btn.dataset.page==='reports')renderReport();});
   document.querySelectorAll('[data-hours]').forEach(b=>b.onclick=()=>{selectedHours=Number(b.dataset.hours);document.querySelectorAll('[data-hours]').forEach(x=>x.classList.toggle('active',x===b));renderOptions();});
   $('psSelect').onchange=()=>renderOptions();$('saleSession').onchange=()=>renderOptions();
@@ -91,6 +87,6 @@
   $('snackCancel').onclick=()=>{$('snackMasterForm').reset();$('snackEditId').value='';$('snackCancel').classList.add('hidden');};
   $('reportDate').onchange=renderReport;
   $('exportCsv').onclick=()=>{const day=$('reportDate').value||today,ss=rows.sessions.filter(s=>s.end_at&&dateKey(s.end_at)===day),sales=rows.sales.filter(x=>dateKey(x.created_at)===day);if(!ss.length&&!sales.length)return showToast('Belum ada transaksi pada tanggal ini.');const lines=[['Tanggal','Jenis','Pelanggan','Unit','Keterangan','Jumlah','Tarif','Total'],...ss.map(s=>[day,'Sewa PS',s.customer,s.unit_name,`${s.package_hours} jam + ${s.extra_hours} jam`,1,s.hourly_rate,rentCost(s)]),...sales.map(x=>[day,'Jajanan',x.customer||'Penjualan umum',x.unit_name||'',x.snack_name,x.qty,x.unit_price,saleTotal(x)])];const csv=lines.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\r\n'),url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download=`rekap-rental-ps-${day}.csv`;a.click();URL.revokeObjectURL(url);};
-  setInterval(()=>{if(user){renderActive();renderStats();}},15000);
-  start().catch(error=>{console.error(error);showLogin('Tidak dapat terhubung ke database.');});
+  setInterval(()=>{renderActive();renderStats();},15000);
+  start().catch(error=>{console.error(error);setSync(false,'Koneksi gagal');showToast('Tidak dapat memuat data. Periksa koneksi internet.');});
 })();
