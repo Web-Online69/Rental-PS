@@ -96,9 +96,9 @@
   }
   function bindHistoryDeletes(){document.querySelectorAll('[data-unlock-session]').forEach(button=>button.onclick=()=>{const session=rows.sessions.find(x=>x.id===button.dataset.unlockSession);if(session)unlockTransaction('rent',session)});document.querySelectorAll('[data-delete-session]').forEach(button=>button.onclick=async()=>{const session=rows.sessions.find(x=>x.id===button.dataset.deleteSession);if(!session||isLocked('rent',session))return;const linkedSales=salesFor(session.id),saleNote=linkedSales.length?` ${linkedSales.length} transaksi jajanan yang terkait juga ikut terhapus.`:'';if(!await askConfirm('Hapus catatan sesi?',`Catatan ${session.customer} · ${session.unit_name} akan dihapus.${saleNote} Tindakan ini tidak dapat dibatalkan.`, 'Hapus','danger'))return;button.disabled=true;if(linkedSales.length){const {error}=await db.from('ps_sales').delete().eq('session_id',session.id);if(error){console.error(error);button.disabled=false;showToast('Transaksi jajanan sesi gagal dihapus.');return}}const {error}=await db.from('ps_sessions').delete().eq('id',session.id);if(error){console.error(error);if(linkedSales.length){const restore=await db.from('ps_sales').insert(linkedSales);if(restore.error)console.error('Gagal memulihkan jajanan sesi yang dihapus sebagian.',restore.error)}button.disabled=false;await refresh();showToast('Catatan sesi gagal dihapus.');return}await refresh();showToast('Catatan sesi dan jajanan terkait dihapus.');});}
   function renderHistory(){
-    const query=$('historySearch').value.trim().toLocaleLowerCase('id-ID'),selectedDate=$('historyDate').value||today;
-    const sessions=rows.sessions.filter(s=>s.end_at&&dateKey(s.end_at)===selectedDate).map(s=>({kind:'session',date:s.end_at,item:s}));
-    const generalSales=rows.sales.filter(x=>!x.session_id&&dateKey(x.created_at)===selectedDate).map(x=>({kind:'sale',date:x.created_at,item:x}));
+    const query=$('historySearch').value.trim().toLocaleLowerCase('id-ID'),selectedDate=$('historyDate').value;
+    const sessions=rows.sessions.filter(s=>s.end_at&&(!selectedDate||dateKey(s.end_at)===selectedDate)).map(s=>({kind:'session',date:s.end_at,item:s}));
+    const generalSales=rows.sales.filter(x=>!x.session_id&&(!selectedDate||dateKey(x.created_at)===selectedDate)).map(x=>({kind:'sale',date:x.created_at,item:x}));
     const all=[...sessions,...generalSales].sort((a,b)=>new Date(b.date)-new Date(a.date));
     const list=all.filter(entry=>{
       if(!query)return true;
@@ -113,7 +113,7 @@
       if(entry.kind==='sale')return `<article class="history-item"><div class="invoice-head"><div><strong>Penjualan Umum · ${esc(x.customer||'Pembeli umum')}</strong><small>${fmtDate(x.created_at)} · ${fmtTime(x.created_at)}</small></div></div><div class="invoice-lines">${saleInvoiceLine(x)}</div><div class="invoice-total"><span>Total penjualan</span><strong>${money(saleTotal(x))}</strong></div></article>`;
       const s=x,locked=isLocked('rent',s),action=locked?`${lockLabel('rent',s)}<button class="small-btn unlock-btn" type="button" data-unlock-session="${esc(s.id)}">Buka kunci</button>`:`<button class="small-btn" type="button" data-edit-billing="${esc(s.id)}">Ubah tagihan</button><button class="small-btn finish" type="button" data-delete-session="${esc(s.id)}">Hapus</button>`;
       return `<article class="history-item"><div class="invoice-head"><div><strong>${esc(s.customer)} · ${esc(s.unit_name)}</strong><small>${fmtDate(s.start_at)} · ${fmtTime(s.start_at)}–${fmtTime(s.end_at)}</small></div></div><div class="invoice-lines">${invoiceLines(s)}</div><div class="invoice-total"><span>Total</span><strong>${money(totalSession(s))}</strong></div><div class="actions">${action}</div></article>`;
-    }).join(''):(query?'Tidak ada riwayat yang cocok.':`Belum ada catatan pada ${displayDate(selectedDate)}.`);
+    }).join(''):(query?'Tidak ada riwayat yang cocok.':`Belum ada catatan${selectedDate?' pada '+displayDate(selectedDate):''}.`);
     $('historyMoreWrap').classList.toggle('hidden',list.length<=visible.length);
     $('historyNext').onclick=()=>{historyDisplayCount+=5;renderHistory();};
     bindSaleEdits();bindBillingEdits();bindHistoryDeletes();
