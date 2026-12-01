@@ -32,9 +32,7 @@
 .history-more{display:flex;justify-content:center;padding:0 16px 16px}
 .history-more .btn{min-width:150px}
 @media(max-width:560px){.form select{height:40px!important;padding:6px 10px;font-size:14px}.sync-pill{font-size:11px}.toast{font-size:14px;padding:9px 13px}}
-.history-search{padding:12px 14px 0}
-.history-search input{display:block;width:100%;height:40px;border:1px solid #d9e1eb;border-radius:9px;padding:8px 11px;background:#fff;color:var(--ink);font:inherit;font-size:14px;outline:none}
-.history-search input:focus{border-color:#8298eb;box-shadow:0 0 0 3px #4169e11a}
+.history-search{display:grid;grid-template-columns:minmax(0,1fr) 145px;gap:8px;padding:12px 14px 0}.history-search input{display:block;min-width:0;width:100%;height:40px;border:1px solid #d9e1eb;border-radius:9px;padding:8px 11px;background:#fff;color:var(--ink);font:inherit;font-size:14px;outline:none}.history-search input:focus{border-color:#8298eb;box-shadow:0 0 0 3px #4169e11a}
 .confirm-dialog{gap:11px}
 .confirm-dialog[open]{display:grid}
 .confirm-brand{display:flex;align-items:center;gap:9px;color:var(--navy);font-size:14px}
