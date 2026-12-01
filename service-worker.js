@@ -1,4 +1,4 @@
-const CACHE = 'rental-ps-shell-v32';
+const CACHE = 'rental-ps-shell-v33';
 const SHELL = ['./', './index.html', './styles.css', './app.js', './config.js', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', event => {
