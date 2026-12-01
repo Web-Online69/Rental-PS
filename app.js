@@ -52,7 +52,7 @@
   function resumeTime(s){const {outage_active,outage_last_started_at,outage_last_resumed_at}=rows.settings,cutoff=outage_last_started_at||outage_last_resumed_at;if(outage_active||!outage_last_resumed_at||!cutoff||new Date(s.start_at).getTime()>new Date(cutoff).getTime())return null;return outage_last_resumed_at}
   function fmtRemain(ms){const total=Math.ceil(ms/60000),h=Math.floor(total/60),m=total%60;return `${h}j ${String(m).padStart(2,'0')}m`}
   function durationLabel(minutes){const h=Math.floor(minutes/60),m=minutes%60;return [h?`${h} jam`:null,m?`${m} menit`:null].filter(Boolean).join(' ')}
-  function extraCharge(minutes,rate){return Math.floor(minutes/60)*Number(rate)+((minutes%60)>=30?3000:0)}
+  function extraCharge(minutes,rate){return Math.floor(Number(minutes)/30)*3000}
   function salesFor(id){return rows.sales.filter(x=>x.session_id===id)}
   const LOCK_AFTER_MS=24*60*60*1000, UNLOCK_FOR_MS=10*60*1000;
   function lockAgeDate(type,item){return type==='rent'?(item.end_at||item.created_at):(item.created_at)}
