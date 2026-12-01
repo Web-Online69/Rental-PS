@@ -98,7 +98,7 @@
   function renderHistory(){
     const query=$('historySearch').value.trim().toLocaleLowerCase('id-ID'),selectedDate=$('historyDate').value;
     const sessions=rows.sessions.filter(s=>s.end_at&&(!selectedDate||dateKey(s.end_at)===selectedDate)).map(s=>({kind:'session',date:s.end_at,item:s}));
-    const generalSales=rows.sales.filter(x=>!x.session_id&&(!selectedDate||dateKey(x.created_at)===selectedDate)).map(x=>({kind:'sale',date:x.created_at,item:x}));
+    const generalSales=rows.sales.filter(x=>!x.customer&&(!selectedDate||dateKey(x.created_at)===selectedDate)).map(x=>({kind:'sale',date:x.created_at,item:x}));
     const all=[...sessions,...generalSales].sort((a,b)=>new Date(b.date)-new Date(a.date));
     const list=all.filter(entry=>{
       if(!query)return true;
